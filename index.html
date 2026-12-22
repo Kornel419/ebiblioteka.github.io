@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Biblioteka</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101510;
+    color: #f1f5f1;
+    min-height: 100vh;
+}
+
+header {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #18221a;
+    border-bottom: 1px solid #293b2c;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #72dc85;
+}
+
+.logo span {
+    color: white;
+}
+
+nav a {
+    color: #cbd5cb;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #72dc85;
+}
+
+.hero {
+    padding: 65px 7% 45px;
+    background: linear-gradient(120deg, #1b3020, #101510);
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #72dc85;
+}
+
+.hero p {
+    color: #aab8aa;
+    font-size: 17px;
+}
+
+.search {
+    margin-top: 30px;
+    width: 100%;
+    max-width: 450px;
+    padding: 14px 18px;
+    border-radius: 9px;
+    border: 1px solid #405344;
+    background: #172019;
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+.search:focus {
+    border-color: #72dc85;
+}
+
+main {
+    padding: 40px 7%;
+}
+
+.section-title {
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.books {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.book {
+    width: 220px;
+    background: #1b261d;
+    border: 1px solid #304333;
+    border-radius: 12px;
+    padding: 15px;
+    transition: 0.2s;
+}
+
+.book:hover {
+    transform: translateY(-5px);
+    border-color: #72dc85;
+}
+
+.cover {
+    height: 280px;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #174b27, #071b0c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 15px;
+    font-size: 23px;
+    font-weight: bold;
+    color: #a5f2b1;
+    border: 2px solid #47734e;
+    line-height: 1.4;
+}
+
+.book h3 {
+    margin-top: 15px;
+    margin-bottom: 7px;
+}
+
+.book p {
+    color: #9eac9f;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.book button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #55b96a;
+    color: #08130a;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.book button:hover {
+    background: #72dc85;
+}
+
+/* CZYTNIK */
+
+.reader {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: #101510;
+    overflow-y: auto;
+}
+
+.reader-header {
+    position: sticky;
+    top: 0;
+    background: #18221a;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #304333;
+    gap: 15px;
+}
+
+.reader-header h2 {
+    color: #72dc85;
+    font-size: 19px;
+}
+
+.reader-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.reader-buttons button {
+    background: #26372a;
+    color: white;
+    border: 1px solid #49634c;
+    padding: 9px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.reader-buttons button:hover {
+    background: #39533e;
+}
+
+.progress {
+    height: 4px;
+    background: #29352b;
+}
+
+.progress-bar {
+    height: 4px;
+    width: 0%;
+    background: #72dc85;
+}
+
+.book-content {
+    max-width: 850px;
+    margin: 55px auto;
+    padding: 0 25px;
+    font-size: 19px;
+    line-height: 1.9;
+    color: #e0e8e0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    text-align: center;
+    color: #aab8aa;
+    margin-top: 100px;
+    font-size: 18px;
+}
+
+footer {
+    margin-top: 70px;
+    padding: 25px;
+    text-align: center;
+    color: #758275;
+    border-top: 1px solid #293b2c;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 0 5%;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    main {
+        padding: 30px 5%;
+    }
+
+    .book {
+        width: 100%;
+    }
+
+    .cover {
+        height: 250px;
+    }
+
+    .reader-header {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">E-<span>Biblioteka</span></div>
+
+    <nav>
+        <a href="#">Strona główna</a>
+        <a href="#biblioteka">Biblioteka</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Otwórz książkę.<br><span>Odkryj nowy świat.</span></h1>
+    <p>Twoja biblioteka internetowa. Czytaj, odkrywaj i baw się dobrze.</p>
+
+    <input
+        class="search"
+        id="search"
+        type="text"
+        placeholder="Szukaj książki..."
+        oninput="searchBooks()"
+    >
+</section>
+
+<main id="biblioteka">
+    <h2 class="section-title">Dostępne książki</h2>
+
+    <div class="books" id="books">
+
+        <div class="book" data-title="stary potter w bydgoszczy">
+            <div class="cover">
+                STARY POTTER<br>W BYDGOSZCZY
+            </div>
+
+            <h3>Stary Potter w Bydgoszczy</h3>
+            <p>Fantastyka • Komedia</p>
+
+            <button onclick="openBook()">
+                Czytaj książkę
+            </button>
+        </div>
+
+    </div>
+</main>
+
+<div class="reader" id="reader">
+
+    <div class="reader-header">
+        <h2>Stary Potter w Bydgoszczy</h2>
+
+        <div class="reader-buttons">
+            <button onclick="changeFont(-1)">A−</button>
+            <button onclick="changeFont(1)">A+</button>
+            <button onclick="closeBook()">Zamknij ✕</button>
+        </div>
+    </div>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="book-content status" id="bookText">
+        Wczytywanie książki...
+    </div>
+
+</div>
+
+<footer>
+    E-Biblioteka © 2026
+</footer>
+
+<script>
+const reader = document.getElementById("reader");
+const bookText = document.getElementById("bookText");
+const progressBar = document.getElementById("progressBar");
+
+let fontSize = 19;
+
+async function openBook() {
+    reader.style.display = "block";
+    document.body.style.overflow = "hidden";
+
+    bookText.className = "book-content status";
+    bookText.textContent = "Wczytywanie książki...";
+    progressBar.style.width = "0%";
+
+    try {
+        const response = await fetch("./ksiazka.txt");
+
+        if (!response.ok) {
+            throw new Error("Nie udało się pobrać pliku");
+        }
+
+        const text = await response.text();
+
+        if (!text.trim()) {
+            throw new Error("Plik jest pusty");
+        }
+
+        bookText.className = "book-content";
+        bookText.textContent = text;
+
+    } catch (error) {
+        bookText.className = "status";
+        bookText.textContent = "Nie udało się wczytać książki. Spróbuj ponownie później.";
+    }
+}
+
+function closeBook() {
+    reader.style.display = "none";
+    document.body.style.overflow = "auto";
+}
+
+function changeFont(change) {
+    fontSize += change;
+
+    if (fontSize < 12) fontSize = 12;
+    if (fontSize > 35) fontSize = 35;
+
+    bookText.style.fontSize = fontSize + "px";
+}
+
+function searchBooks() {
+    const query = document.getElementById("search").value.toLowerCase();
+    const books = document.querySelectorAll(".book");
+
+    books.forEach(book => {
+        const title = book.dataset.title;
+        book.style.display = title.includes(query) ? "block" : "none";
+    });
+}
+
+reader.addEventListener("scroll", () => {
+    const scrollable = reader.scrollHeight - reader.clientHeight;
+
+    if (scrollable <= 0) {
+        progressBar.style.width = "0%";
+        return;
+    }
+
+    const progress = (reader.scrollTop / scrollable) * 100;
+    progressBar.style.width = progress + "%";
+});
+</script>
+
+</body>
+</html>
